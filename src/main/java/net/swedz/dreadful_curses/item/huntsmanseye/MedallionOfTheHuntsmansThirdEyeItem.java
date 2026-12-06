@@ -147,7 +147,13 @@ public final class MedallionOfTheHuntsmansThirdEyeItem extends Item implements P
 		{
 			entity.removeData(DreadfulAttachments.USING_HUNTERS_LANTERN);
 			
-			Proxies.get(DreadfulProxy.class).finishUseHuntersLanternSound(entity);
+			Proxies.get(DreadfulProxy.class).playEntityBoundSound(
+					DreadfulSounds.HUNTSMANS_EYE_ACTIVATED.get(),
+					SoundSource.PLAYERS,
+					1,
+					1,
+					entity
+			);
 		}
 		
 		if(entity instanceof Player player)

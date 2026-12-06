@@ -3,9 +3,10 @@ package net.swedz.dreadful_curses.proxy;
 import com.sammy.malum.client.screen.codex.screens.progression.ProgressionScreenHolder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.EntityBoundSoundInstance;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.swedz.dreadful_curses.DreadfulSounds;
 import net.swedz.dreadful_curses.book.CurseProgressionScreen;
 import net.swedz.dreadful_curses.client.sound.UsingHuntersLanternSoundInstance;
 import net.swedz.tesseract.neoforge.proxy.ProxyEntrypoint;
@@ -30,16 +31,16 @@ public class DreadfulClientProxy extends DreadfulProxy
 	}
 	
 	@Override
-	public void finishUseHuntersLanternSound(LivingEntity entity)
+	public void playEntityBoundSound(
+			SoundEvent sound,
+			SoundSource source,
+			float volume,
+			float pitch,
+			Entity entity
+	)
 	{
-		var sound = new EntityBoundSoundInstance(
-				DreadfulSounds.HUNTSMANS_EYE_ACTIVATED.get(),
-				SoundSource.PLAYERS,
-				1,
-				1,
-				entity,
-				entity.level().random.nextLong()
-		);
-		Minecraft.getInstance().getSoundManager().queueTickingSound(sound);
+		long seed = entity.level().random.nextLong();
+		var instance = new EntityBoundSoundInstance(sound, source, volume, pitch, entity, seed);
+		Minecraft.getInstance().getSoundManager().queueTickingSound(instance);
 	}
 }

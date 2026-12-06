@@ -172,5 +172,25 @@
             }
         ],
         "subtitle": "subtitles.dreadful_curses.huntsmans_eye.revealed"
+    },
+    "lycanthropy.hunger": {
+        "sounds": [
+            {
+                "name": "minecraft:mob/wolf/growl1",
+                "volume": 0.25,
+                "pitch": 0.75
+            },
+            {
+                "name": "minecraft:mob/wolf/growl2",
+                "volume": 0.25,
+                "pitch": 0.75
+            },
+            {
+                "name": "minecraft:mob/wolf/growl3",
+                "volume": 0.25,
+                "pitch": 0.75
+            }
+        ],
+        "subtitle": "subtitles.dreadful_curses.lycanthropy.hunger"
     }
 }

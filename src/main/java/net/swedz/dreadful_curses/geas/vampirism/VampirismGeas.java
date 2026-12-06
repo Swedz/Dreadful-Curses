@@ -4,22 +4,25 @@ import com.google.common.collect.Multimap;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
 import com.sammy.malum.registry.common.item.MalumItems;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulAttributes;
 import net.swedz.dreadful_curses.DreadfulGeasa;
+import net.swedz.dreadful_curses.DreadfulTags;
 import net.swedz.dreadful_curses.geas.CustomColoredGeas;
+import net.swedz.dreadful_curses.geas.DarkVisionGeas;
 import net.swedz.dreadful_curses.geas.ExtendedGeasEffect;
+import net.swedz.dreadful_curses.geas.HungeringDesireGeas;
 import net.swedz.dreadful_curses.mixin.malum.accessor.TotemicRuneCurioItemAccessor;
 import top.theillusivec4.curios.api.CuriosApi;
 
-public abstract class VampirismGeas extends ExtendedGeasEffect implements CustomColoredGeas
+public abstract class VampirismGeas extends ExtendedGeasEffect implements DarkVisionGeas, HungeringDesireGeas, CustomColoredGeas
 {
 	public static boolean isVampire(LivingEntity entity)
 	{
@@ -31,28 +34,6 @@ public abstract class VampirismGeas extends ExtendedGeasEffect implements Custom
 	public VampirismGeas(GeasEffectType type)
 	{
 		super(type);
-	}
-	
-	@Override
-	public void afterRemove(LivingEntity entity)
-	{
-		entity.removeData(DreadfulAttachments.EYES_OF_THE_NIGHT);
-	}
-	
-	protected final void addAttributeModifier(
-			Multimap<Holder<Attribute>, AttributeModifier> modifiers,
-			Holder<Attribute> attribute,
-			double value,
-			AttributeModifier.Operation operation,
-			boolean hidden
-	)
-	{
-		if(!hidden)
-		{
-			this.addAttributeModifier(modifiers, attribute, value, operation);
-			return;
-		}
-		modifiers.put(attribute, new AttributeModifier(this.getModifierId().withSuffix("_hidden"), value, operation));
 	}
 	
 	@Override
@@ -73,8 +54,10 @@ public abstract class VampirismGeas extends ExtendedGeasEffect implements Custom
 		if(level.isDay())
 		{
 			float lightLevel = entity.getLightLevelDependentMagicValue();
-			var pos = BlockPos.containing(entity.getX(), entity.getEyeY(), entity.getZ());
-			boolean isWet = entity.isInWaterRainOrBubble() || entity.isInPowderSnow || entity.wasInPowderSnow;
+			var pos = entity.blockPosition();
+			boolean isWet = entity.isInWaterRainOrBubble() ||
+							entity.isInPowderSnow ||
+							entity.wasInPowderSnow;
 			return lightLevel > 0.5 &&
 				   entity.getRandom().nextFloat() * 30 < (lightLevel - 0.4) * 2 &&
 				   !isWet &&
@@ -119,7 +102,20 @@ public abstract class VampirismGeas extends ExtendedGeasEffect implements Custom
 		this.burn(entity);
 	}
 	
-	public abstract boolean usesDarkVision();
+	@Override
+	public boolean canFoodSatiate(
+			LivingEntity entity,
+			ItemStack stack
+	)
+	{
+		return stack.is(DreadfulTags.Items.VAMPIRE_FOODS);
+	}
+	
+	@Override
+	public void afterRemove(LivingEntity entity)
+	{
+		entity.removeData(DreadfulAttachments.EYES_OF_THE_NIGHT);
+	}
 	
 	protected abstract float getLifeStealScale();
 	

@@ -43,7 +43,7 @@ public final class SanguineCurseGeas extends VampirismGeas
 	}
 	
 	@Override
-	public boolean usesDarkVision()
+	public boolean isDarkVisionColorless()
 	{
 		return true;
 	}

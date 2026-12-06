@@ -38,6 +38,12 @@ public interface DreadfulNegativeEffectText
 		@LangKey(text = "You are undead")
 		MutableComponent undead();
 		
+		@LangKey(text = "Addiction to slaughter")
+		MutableComponent addictionToSlaughter();
+		
+		@LangKey(text = "Only raw meat satiates your hunger")
+		MutableComponent onlyRawMeatFood();
+		
 		@LangKey(text = "Lingers on your soul")
 		MutableComponent lingersOnYourSoul();
 	}
@@ -70,6 +76,16 @@ public interface DreadfulNegativeEffectText
 	default MutableComponent undead()
 	{
 		return this.line(this.inner().undead());
+	}
+	
+	default MutableComponent addictionToSlaughter()
+	{
+		return this.line(this.inner().addictionToSlaughter());
+	}
+	
+	default MutableComponent onlyRawMeatFood()
+	{
+		return this.line(this.inner().onlyRawMeatFood());
 	}
 	
 	default MutableComponent lingersOnYourSoul()

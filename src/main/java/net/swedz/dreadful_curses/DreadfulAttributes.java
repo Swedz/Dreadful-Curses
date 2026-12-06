@@ -50,6 +50,18 @@ public final class DreadfulAttributes
 			BASE_NEGATIVE_EFFECT_DURATION_ID
 	);
 	
+	public static final ResourceLocation BASE_MOVEMENT_EXHAUSTION_ID = DreadfulCurses.id("base_movement_exhaustion");
+	
+	public static final DeferredHolder<Attribute, Attribute> MOVEMENT_EXHAUSTION = register(
+			"movement_exhaustion",
+			"Movement Exhaustion",
+			Attribute.Sentiment.NEGATIVE,
+			1,
+			0,
+			1024,
+			BASE_MOVEMENT_EXHAUSTION_ID
+	);
+	
 	private static DeferredHolder<Attribute, Attribute> register(
 			String name,
 			String englishName,

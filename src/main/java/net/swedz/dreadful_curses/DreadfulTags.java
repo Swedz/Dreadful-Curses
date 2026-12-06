@@ -4,6 +4,7 @@ import com.sammy.malum.core.systems.geas.GeasEffectType;
 import com.sammy.malum.registry.common.magic.MalumGeasEffectTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
@@ -45,6 +46,16 @@ public final class DreadfulTags
 		private static TagKey<MobEffect> create(String path)
 		{
 			return TagKey.create(Registries.MOB_EFFECT, DreadfulCurses.id(path));
+		}
+	}
+	
+	public interface DamageTypes
+	{
+		TagKey<DamageType> TRIGGERS_PACK_TACTICS = create("triggers_pack_tactics");
+		
+		private static TagKey<DamageType> create(String path)
+		{
+			return TagKey.create(Registries.DAMAGE_TYPE, DreadfulCurses.id(path));
 		}
 	}
 	

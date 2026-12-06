@@ -8,7 +8,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulMobEffects;
 import net.swedz.dreadful_curses.geas.CursedGeasHelper;
-import team.lodestar.lodestone.registry.common.LodestoneAttributes;
 
 public final class BolsteringMightMobEffect extends MobEffect
 {
@@ -34,13 +33,6 @@ public final class BolsteringMightMobEffect extends MobEffect
 		this.addAttributeModifier(
 				Attributes.ATTACK_DAMAGE,
 				DreadfulCurses.id("effect.bolstering_might.attack_damage"),
-				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL,
-				this::curve
-		);
-		
-		this.addAttributeModifier(
-				LodestoneAttributes.MAGIC_DAMAGE,
-				DreadfulCurses.id("effect.bolstering_might.magic_damage"),
 				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL,
 				this::curve
 		);

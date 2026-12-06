@@ -44,6 +44,9 @@ public final class EntityTypeTagDatagenProvider extends EntityTypeTagsProvider
 		this.tag(DreadfulTags.EntityTypes.LEGENDARY_BLOODED)
 				.addTag(Tags.EntityTypes.BOSSES)
 				.add(EntityType.WARDEN);
+		
+		this.tag(DreadfulTags.EntityTypes.IS_PACK_MEMBER)
+				.add(EntityType.WOLF);
 	}
 	
 	@Override

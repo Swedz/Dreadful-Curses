@@ -33,6 +33,8 @@ public final class DreadfulTags
 		TagKey<EntityType<?>> LIVING     = create("living");
 		TagKey<EntityType<?>> NOT_LIVING = create("not_living");
 		
+		TagKey<EntityType<?>> IS_PACK_MEMBER = create("is_pack_member");
+		
 		private static TagKey<EntityType<?>> create(String path)
 		{
 			return TagKey.create(Registries.ENTITY_TYPE, DreadfulCurses.id(path));

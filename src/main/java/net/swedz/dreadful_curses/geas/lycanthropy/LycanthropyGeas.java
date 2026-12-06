@@ -141,12 +141,14 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 			LivingEntity other
 	)
 	{
-		if(attacker instanceof TamableAnimal attackerTamable)
+		if(attacker instanceof TamableAnimal attackerTamable &&
+		   attacker.getType().is(DreadfulTags.EntityTypes.IS_PACK_MEMBER))
 		{
 			return attackerTamable.isOwnedBy(other) &&
 				   isLycan(other);
 		}
-		if(other instanceof TamableAnimal otherTamable)
+		if(other instanceof TamableAnimal otherTamable &&
+		   otherTamable.getType().is(DreadfulTags.EntityTypes.IS_PACK_MEMBER))
 		{
 			return otherTamable.isOwnedBy(attacker);
 		}

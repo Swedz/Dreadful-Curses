@@ -11,7 +11,7 @@ import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.client.shader.DarkVisionPostProcessor;
 import net.swedz.dreadful_curses.geas.CursedGeasHelper;
-import net.swedz.dreadful_curses.geas.vampirism.VampirismGeas;
+import net.swedz.dreadful_curses.geas.DarkVisionGeas;
 import net.swedz.dreadful_curses.network.packet.SetEyesOfTheNightPacket;
 
 @EventBusSubscriber(modid = DreadfulCurses.ID, value = Dist.CLIENT)
@@ -77,14 +77,14 @@ public final class EyesOfTheNightHandler
 			return;
 		}
 		
-		var vampirism = CursedGeasHelper.getGeasOf(player, VampirismGeas.class);
-		if(vampirism == null)
+		var darkVision = CursedGeasHelper.getGeasOf(player, DarkVisionGeas.class);
+		if(darkVision == null)
 		{
 			ENABLED = null;
 		}
 		
-		boolean lightActive = vampirism != null && isEnabled();
-		boolean shaderActive = lightActive && vampirism.usesDarkVision();
+		boolean lightActive = darkVision != null && isEnabled();
+		boolean shaderActive = lightActive && darkVision.isDarkVisionColorless();
 		
 		LIGHT_TRANSITION.setTarget(lightActive);
 		LIGHT_TRANSITION.tick();

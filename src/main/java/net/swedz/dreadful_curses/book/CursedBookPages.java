@@ -343,6 +343,35 @@ public final class CursedBookPages
 				.end();
 	}
 	
+	public static final Supplier<CodexEntryBuilder> LUNAR_CURSE = include(CursedBookPages::lunarCurse);
+	
+	private static CodexEntryBuilder lunarCurse()
+	{
+		return new CodexEntryBuilder
+				(
+						DreadfulGeasa.LUNAR_CURSE,
+						"Lunar Curse",
+						"Answer the call of the moon",
+						2,
+						0,
+						false
+				)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_EVIL)
+				.design(DEFAULT, WITHERED, DARK)
+				
+				.addPage()
+				.geas(
+						DreadfulGeasa.LUNAR_CURSE,
+						"""
+						Positives\
+						""",
+						"""
+						Negatives\
+						"""
+				)
+				.end();
+	}
+	
 	private static Supplier<CodexEntryBuilder> include(Supplier<CodexEntryBuilder> entry)
 	{
 		VALUES.add(entry);

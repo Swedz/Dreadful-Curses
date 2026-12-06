@@ -12,8 +12,8 @@ import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.util.Lazy;
 import net.swedz.dreadful_curses.client.EyesOfTheNightHandler;
 import net.swedz.dreadful_curses.geas.CursedGeasHelper;
+import net.swedz.dreadful_curses.geas.DarkVisionGeas;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
-import net.swedz.dreadful_curses.geas.vampirism.VampirismGeas;
 import net.swedz.dreadful_curses.network.packet.SetTransformationStatePacket;
 import org.lwjgl.glfw.GLFW;
 
@@ -66,7 +66,7 @@ public final class DreadfulKeybinds
 	private static void toggleEyesOfTheNight()
 	{
 		var player = Minecraft.getInstance().player;
-		if(VampirismGeas.isVampire(player))
+		if(CursedGeasHelper.hasGeasOf(player, DarkVisionGeas.class))
 		{
 			EyesOfTheNightHandler.toggle();
 		}

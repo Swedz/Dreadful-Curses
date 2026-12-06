@@ -4,7 +4,8 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.swedz.dreadful_curses.DreadfulAttachments;
-import net.swedz.dreadful_curses.geas.vampirism.VampirismGeas;
+import net.swedz.dreadful_curses.geas.CursedGeasHelper;
+import net.swedz.dreadful_curses.geas.DarkVisionGeas;
 import net.swedz.dreadful_curses.network.DreadfulCustomPacket;
 import net.swedz.tesseract.neoforge.packet.PacketContext;
 
@@ -24,7 +25,7 @@ public record SetEyesOfTheNightPacket(
 		context.assertServerbound();
 		
 		var player = context.getPlayer();
-		if(VampirismGeas.isVampire(player))
+		if(CursedGeasHelper.hasGeasOf(player, DarkVisionGeas.class))
 		{
 			player.setData(DreadfulAttachments.EYES_OF_THE_NIGHT, state);
 		}

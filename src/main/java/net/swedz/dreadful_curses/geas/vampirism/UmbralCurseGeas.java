@@ -113,7 +113,7 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	}
 	
 	@Override
-	public boolean usesDarkVision()
+	public boolean isDarkVisionColorless()
 	{
 		return false;
 	}

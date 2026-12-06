@@ -6,6 +6,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.swedz.dreadful_curses.component.blood.BloodTier;
 import net.swedz.dreadful_curses.datagen.server.provider.BloodTierDatagenProvider;
 import net.swedz.dreadful_curses.datagen.server.provider.BloodTierTagDatagenProvider;
+import net.swedz.dreadful_curses.datagen.server.provider.DamageTypeTagDatagenProvider;
 import net.swedz.dreadful_curses.datagen.server.provider.EntityTypeTagDatagenProvider;
 import net.swedz.dreadful_curses.datagen.server.provider.GeasaTagDatagenProvider;
 import net.swedz.dreadful_curses.datagen.server.provider.ItemTagDatagenProvider;
@@ -24,6 +25,7 @@ public final class DatagenDelegatorServer
 		add(event, ItemTagDatagenProvider::new);
 		add(event, EntityTypeTagDatagenProvider::new);
 		add(event, MobEffectTagDatagenProvider::new);
+		add(event, DamageTypeTagDatagenProvider::new);
 		add(event, BloodTierTagDatagenProvider::new);
 		add(event, GeasaTagDatagenProvider::new);
 		add(event, RecipesDatagenProvider::new);

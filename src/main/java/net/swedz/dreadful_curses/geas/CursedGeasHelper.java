@@ -75,6 +75,14 @@ public final class CursedGeasHelper
 		return null;
 	}
 	
+	public static <T> boolean hasGeasOf(
+			LivingEntity entity,
+			Class<T> type
+	)
+	{
+		return getGeasOf(entity, type) != null;
+	}
+	
 	public static void bestowEffect(
 			LivingEntity entity,
 			Holder<MobEffect> effect,

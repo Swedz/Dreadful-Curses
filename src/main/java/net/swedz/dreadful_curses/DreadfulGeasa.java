@@ -9,6 +9,7 @@ import com.sammy.malum.core.systems.spirit.type.SpiritArcanaType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.swedz.dreadful_curses.datagen.client.provider.LanguageDatagenProvider;
+import net.swedz.dreadful_curses.geas.lycanthropy.LunarCurseGeas;
 import net.swedz.dreadful_curses.geas.monsterhunter.MonsterHunterOathGeas;
 import net.swedz.dreadful_curses.geas.vampirism.SanguineCurseGeas;
 import net.swedz.dreadful_curses.geas.vampirism.UmbralCurseGeas;
@@ -44,6 +45,14 @@ public final class DreadfulGeasa
 			"Umbral Curse",
 			"Embrace the darkness",
 			UmbralCurseGeas::new,
+			List.of(UMBRAL_SPIRIT)
+	);
+	
+	public static final GeasHolder<GeasEffectType> LUNAR_CURSE = register(
+			"lunar_curse",
+			"Lunar Curse",
+			"Answer the call of the moon",
+			LunarCurseGeas::new,
 			List.of(UMBRAL_SPIRIT)
 	);
 	

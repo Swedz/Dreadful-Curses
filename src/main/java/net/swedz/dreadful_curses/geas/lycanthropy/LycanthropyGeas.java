@@ -40,7 +40,8 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 	public static boolean isLycan(LivingEntity entity)
 	{
 		return entity != null &&
-			   GeasEffectHandler.hasGeasEffect(entity, DreadfulGeasa.LUNAR_CURSE);
+			   (GeasEffectHandler.hasGeasEffect(entity, DreadfulGeasa.LUNAR_CURSE) ||
+				GeasEffectHandler.hasGeasEffect(entity, DreadfulGeasa.LYCAN_CURSE));
 	}
 	
 	public LycanthropyGeas(GeasEffectType type)
@@ -136,21 +137,25 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 		}
 	}
 	
+	private static boolean isPackMember(LivingEntity entity)
+	{
+		return entity instanceof TamableAnimal attackerTamable &&
+			   entity.getType().is(DreadfulTags.EntityTypes.IS_PACK_MEMBER);
+	}
+	
 	private static boolean isConsideredAlly(
 			LivingEntity attacker,
 			LivingEntity other
 	)
 	{
-		if(attacker instanceof TamableAnimal attackerTamable &&
-		   attacker.getType().is(DreadfulTags.EntityTypes.IS_PACK_MEMBER))
+		if(isPackMember(attacker))
 		{
-			return attackerTamable.isOwnedBy(other) &&
+			return ((TamableAnimal) attacker).isOwnedBy(other) &&
 				   isLycan(other);
 		}
-		if(other instanceof TamableAnimal otherTamable &&
-		   otherTamable.getType().is(DreadfulTags.EntityTypes.IS_PACK_MEMBER))
+		if(isPackMember(other))
 		{
-			return otherTamable.isOwnedBy(attacker);
+			return ((TamableAnimal) other).isOwnedBy(attacker);
 		}
 		return false;
 	}
@@ -162,7 +167,7 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 		if(source.is(DreadfulTags.DamageTypes.TRIGGERS_PACK_TACTICS) &&
 		   source.getEntity() instanceof LivingEntity attacker &&
 		   !attacker.level().isClientSide() &&
-		   (attacker instanceof TamableAnimal ||
+		   (isPackMember(attacker) ||
 			isLycan(attacker)))
 		{
 			var nearbyAllies = attacker.level().getEntitiesOfClass(

@@ -32,7 +32,11 @@ public class GeasRemoveMixin
 		{
 			if(geasType.getDefaultInstance() instanceof TransformationGeas geas)
 			{
-				entity.removeData(DreadfulAttachments.TRANSFORMATION);
+				var state = entity.removeData(DreadfulAttachments.TRANSFORMATION);
+				if(state != null)
+				{
+					entity.refreshDimensions();
+				}
 			}
 			if(geasType.getDefaultInstance() instanceof ExtendedGeasEffect geasEffect)
 			{

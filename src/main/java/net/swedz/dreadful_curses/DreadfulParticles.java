@@ -12,7 +12,8 @@ public final class DreadfulParticles
 {
 	private static final DeferredRegister<ParticleType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, DreadfulCurses.ID);
 	
-	public static final DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> BAT = REGISTRY.register("bat", LodestoneWorldParticleType::new);
+	public static final DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> BAT  = REGISTRY.register("bat", LodestoneWorldParticleType::new);
+	public static final DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> POOF = REGISTRY.register("poof", LodestoneWorldParticleType::new);
 	
 	public static void init(IEventBus bus)
 	{

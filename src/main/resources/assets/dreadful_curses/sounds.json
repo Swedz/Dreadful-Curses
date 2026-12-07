@@ -232,5 +232,14 @@
             }
         ],
         "subtitle": "subtitles.dreadful_curses.lycanthropy.claws"
+    },
+    "cursed.transformation": {
+        "sounds": [
+            "malum:curiosities/geas/berserker_impact1",
+            "malum:curiosities/geas/berserker_impact2",
+            "malum:curiosities/geas/berserker_impact3",
+            "malum:curiosities/geas/berserker_impact4"
+        ],
+        "subtitle": "subtitles.dreadful_curses.cursed.transformation"
     }
 }

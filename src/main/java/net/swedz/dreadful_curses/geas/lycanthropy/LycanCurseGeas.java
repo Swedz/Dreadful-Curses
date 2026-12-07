@@ -29,6 +29,7 @@ import net.swedz.dreadful_curses.DreadfulDamageTypes;
 import net.swedz.dreadful_curses.DreadfulGeasa;
 import net.swedz.dreadful_curses.DreadfulSounds;
 import net.swedz.dreadful_curses.DreadfulTags;
+import net.swedz.dreadful_curses.client.GeasClientEffects;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
 
 import java.awt.Color;
@@ -174,7 +175,7 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 			boolean state
 	)
 	{
-		// TODO
+		GeasClientEffects.transformationWolf(entity, state);
 	}
 	
 	@Override

@@ -398,10 +398,13 @@ public final class CursedBookPages
 				.geas(
 						DreadfulGeasa.LYCAN_CURSE,
 						"""
-						Evolve your lycanthropy to its pinnacle.\
+						Evolve your lycanthropy to its pinnacle.
+						-Improved moonlight vitality
+						-Transform into a large wolf, granting powerful claw attacks with spirit collection\
 						""",
 						"""
-						Negatives\
+						Impaled by malice.
+						-Malignant weapons always critically hit you\
 						"""
 				)
 				.end();

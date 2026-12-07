@@ -1,18 +1,33 @@
 package net.swedz.dreadful_curses.geas.lycanthropy;
 
+import com.google.common.collect.LinkedHashMultimap;
+import com.google.common.collect.Multimap;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
+import com.sammy.malum.registry.common.MalumAttributes;
+import com.sammy.malum.registry.common.MalumParticleEffectTypes;
+import com.sammy.malum.registry.common.magic.MalumSpiritTypes;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.animal.WolfVariants;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulCurses;
+import net.swedz.dreadful_curses.DreadfulDamageTypes;
 import net.swedz.dreadful_curses.DreadfulGeasa;
+import net.swedz.dreadful_curses.DreadfulSounds;
 import net.swedz.dreadful_curses.DreadfulTags;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
 
@@ -51,7 +66,41 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 		
 		lines.accept(DreadfulCurses.text().effect().negative().addictionToSlaughter());
 		lines.accept(DreadfulCurses.text().effect().negative().onlyRawMeatFood());
+		lines.accept(DreadfulCurses.text().effect().negative().malignantWeaponsCritYou());
 		this.addAttributeTooltipComponents(lines, flag, Attribute.Sentiment.NEGATIVE);
+		
+		lines.accept(Component.empty());
+		lines.accept(DreadfulCurses.text().effect().when().transformed());
+		lines.accept(DreadfulCurses.text().effect().positive().clawAttacks());
+		// TODO implement air lunge
+		lines.accept(DreadfulCurses.text().effect().positive().airLunge());
+		for(var entry : this.createTransformationAttributeModifiers(entity, LinkedHashMultimap.create()).entries())
+		{
+			this.addTooltipComponent(entry, lines, flag);
+		}
+	}
+	
+	private Multimap<Holder<Attribute>, AttributeModifier> createTransformationAttributeModifiers(
+			LivingEntity entity,
+			Multimap<Holder<Attribute>, AttributeModifier> modifiers
+	)
+	{
+		this.addAttributeModifier(modifiers, MalumAttributes.SPIRIT_SPOILS, 1, AttributeModifier.Operation.ADD_VALUE);
+		return modifiers;
+	}
+	
+	@Override
+	public Multimap<Holder<Attribute>, AttributeModifier> createAttributeModifiers(
+			LivingEntity entity,
+			Multimap<Holder<Attribute>, AttributeModifier> modifiers
+	)
+	{
+		super.createAttributeModifiers(entity, modifiers);
+		if(entity != null && entity.hasData(DreadfulAttachments.TRANSFORMATION))
+		{
+			this.createTransformationAttributeModifiers(entity, modifiers);
+		}
+		return modifiers;
 	}
 	
 	@Override
@@ -80,8 +129,15 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 	}
 	
 	@Override
+	protected float getMoonlightVitalityScale(LivingEntity entity)
+	{
+		return 1.5f;
+	}
+	
+	@Override
 	public EntityType<?> getTransformationEntityType()
 	{
+		// TODO wolf overlay for held items
 		return EntityType.WOLF;
 	}
 	
@@ -119,6 +175,69 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 	)
 	{
 		// TODO
+	}
+	
+	@Override
+	public void outgoingDamageEvent(
+			LivingIncomingDamageEvent event,
+			LivingEntity attacker,
+			LivingEntity target,
+			ItemStack stack
+	)
+	{
+		var level = attacker.level();
+		if(!(level instanceof ServerLevel serverLevel))
+		{
+			return;
+		}
+		if(attacker.getMainHandItem().isEmpty() &&
+		   event.getSource().is(DamageTypeTags.IS_PLAYER_ATTACK) &&
+		   attacker.hasData(DreadfulAttachments.TRANSFORMATION))
+		{
+			target.hurt(
+					DreadfulDamageTypes.lycanClaws(attacker),
+					7
+			);
+			target.invulnerableTime = 0;
+			
+			attacker.level().playSound(
+					null,
+					attacker.getX(),
+					attacker.getY(),
+					attacker.getZ(),
+					DreadfulSounds.LYCANTHROPY_CLAWS.get(),
+					SoundSource.PLAYERS,
+					1,
+					1
+			);
+			
+			playSlashParticle(serverLevel, attacker, target, 0.1f);
+			playSlashParticle(serverLevel, attacker, target, 0.3f);
+			playSlashParticle(serverLevel, attacker, target, 0.5f);
+			
+			if(target.isDeadOrDying())
+			{
+				event.setCanceled(true);
+			}
+		}
+	}
+	
+	private static void playSlashParticle(
+			ServerLevel level,
+			LivingEntity attacker,
+			LivingEntity target,
+			float offset
+	)
+	{
+		MalumParticleEffectTypes.SCYTHE_SLASH.createEffect()
+				.originatesFrom(attacker)
+				.targets(target)
+				.color(MalumSpiritTypes.AQUEOUS_SPIRIT)
+				.upwardOffset(-0.4f)
+				.forwardOffset(0.8f)
+				.verticalSlashRotation()
+				.horizontalOffset(offset)
+				.spawn(level);
 	}
 	
 	@Override

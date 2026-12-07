@@ -64,6 +64,18 @@ public interface DreadfulPositiveEffectText
 		
 		@LangKey(text = "Nearby pack members grant Bolstering Might")
 		MutableComponent packTactics();
+		
+		@LangKey(text = "Your claws deal extra damage and yield spirit collection")
+		MutableComponent clawAttacks();
+		
+		@LangKey(text = "You can lunge forward while mid-air <air_lunge_keybind>")
+		MutableComponent airLunge();
+		
+		@PlaceholderKey("air_lunge_keybind")
+		default MutableComponent airLungeKeybind()
+		{
+			return DreadfulCurses.text().boxedKeybind("jump");
+		}
 	}
 	
 	default MutableComponent fightingMonstersGrantsBolsteringMight()
@@ -109,5 +121,15 @@ public interface DreadfulPositiveEffectText
 	default MutableComponent packTactics()
 	{
 		return this.line(this.inner().packTactics());
+	}
+	
+	default MutableComponent clawAttacks()
+	{
+		return this.line(this.inner().clawAttacks());
+	}
+	
+	default MutableComponent airLunge()
+	{
+		return this.line(this.inner().airLunge());
 	}
 }

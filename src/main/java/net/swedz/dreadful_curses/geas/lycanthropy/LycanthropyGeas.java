@@ -19,6 +19,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulAttributes;
@@ -62,7 +63,7 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 			float moonlight = this.getMoonlightLevel(entity);
 			if(moonlight > 0)
 			{
-				this.addAttributeModifier(modifiers, MalumAttributes.HEALING_MULTIPLIER, moonlight, AttributeModifier.Operation.ADD_VALUE);
+				this.addAttributeModifier(modifiers, MalumAttributes.HEALING_MULTIPLIER, moonlight * this.getMoonlightVitalityScale(entity), AttributeModifier.Operation.ADD_VALUE);
 			}
 		}
 		return modifiers;
@@ -96,7 +97,7 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 			float moonlight = this.getMoonlightLevel(entity);
 			if(moonlight > 0)
 			{
-				entity.heal(moonlight);
+				entity.heal(moonlight * this.getMoonlightVitalityScale(entity));
 			}
 			
 			if(lastMoonlight == null || lastMoonlight != moonlight)
@@ -191,6 +192,17 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 		}
 	}
 	
+	@SubscribeEvent
+	private static void onCrit(CriticalHitEvent event)
+	{
+		if(event.getTarget() instanceof LivingEntity target &&
+		   event.getEntity().getMainHandItem().is(DreadfulTags.Items.MALIGNANT_WEAPON) &&
+		   GeasEffectHandler.hasGeasEffect(target, DreadfulGeasa.LYCAN_CURSE))
+		{
+			event.setCriticalHit(true);
+		}
+	}
+	
 	@Override
 	public boolean canFoodSatiate(
 			LivingEntity entity,
@@ -205,4 +217,6 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 	{
 		entity.removeData(DreadfulAttachments.EYES_OF_THE_NIGHT);
 	}
+	
+	protected abstract float getMoonlightVitalityScale(LivingEntity entity);
 }

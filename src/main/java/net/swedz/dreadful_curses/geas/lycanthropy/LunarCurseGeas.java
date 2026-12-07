@@ -52,6 +52,12 @@ public final class LunarCurseGeas extends LycanthropyGeas
 	}
 	
 	@Override
+	protected float getMoonlightVitalityScale(LivingEntity entity)
+	{
+		return 1;
+	}
+	
+	@Override
 	public Color getPrimaryColor()
 	{
 		return Color.WHITE;

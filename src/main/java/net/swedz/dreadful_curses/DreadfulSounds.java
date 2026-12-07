@@ -22,6 +22,7 @@ public final class DreadfulSounds
 	public static final Supplier<SoundEvent> HUNTSMANS_EYE_REVEALED    = createVariableRangeEvent("huntsmans_eye.revealed", "Monster Revealed");
 	
 	public static final Supplier<SoundEvent> LYCANTHROPY_HUNGER = createVariableRangeEvent("lycanthropy.hunger", "Lycan Hungers");
+	public static final Supplier<SoundEvent> LYCANTHROPY_CLAWS  = createVariableRangeEvent("lycanthropy.claws", "Lycan Claws");
 	
 	private static Supplier<SoundEvent> createVariableRangeEvent(
 			String name,

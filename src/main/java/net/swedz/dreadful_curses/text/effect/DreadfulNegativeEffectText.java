@@ -44,6 +44,9 @@ public interface DreadfulNegativeEffectText
 		@LangKey(text = "Only raw meat satiates your hunger")
 		MutableComponent onlyRawMeatFood();
 		
+		@LangKey(text = "Malignant weapons always critically hit you")
+		MutableComponent malignantWeaponsCritYou();
+		
 		@LangKey(text = "Lingers on your soul")
 		MutableComponent lingersOnYourSoul();
 	}
@@ -86,6 +89,11 @@ public interface DreadfulNegativeEffectText
 	default MutableComponent onlyRawMeatFood()
 	{
 		return this.line(this.inner().onlyRawMeatFood());
+	}
+	
+	default MutableComponent malignantWeaponsCritYou()
+	{
+		return this.line(this.inner().malignantWeaponsCritYou());
 	}
 	
 	default MutableComponent lingersOnYourSoul()

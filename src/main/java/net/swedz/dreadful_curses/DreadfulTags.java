@@ -14,8 +14,9 @@ public final class DreadfulTags
 {
 	public interface Items
 	{
-		TagKey<Item> VAMPIRE_FOODS = create("vampire_foods");
-		TagKey<Item> CURSED        = create("cursed");
+		TagKey<Item> VAMPIRE_FOODS    = create("vampire_foods");
+		TagKey<Item> CURSED           = create("cursed");
+		TagKey<Item> MALIGNANT_WEAPON = create("malignant_weapon");
 		
 		private static TagKey<Item> create(String path)
 		{

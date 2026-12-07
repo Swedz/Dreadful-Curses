@@ -1,6 +1,7 @@
 package net.swedz.dreadful_curses.datagen.server.provider;
 
 import com.sammy.malum.registry.common.MalumTags;
+import com.sammy.malum.registry.common.item.MalumItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.TagKey;
@@ -34,6 +35,12 @@ public final class ItemTagDatagenProvider extends ItemTagsProvider
 		
 		this.tag(DreadfulTags.Items.CURSED)
 				.addOptionalTag(MalumTags.ItemTags.SCYTHES_COMMON);
+		
+		this.tag(DreadfulTags.Items.MALIGNANT_WEAPON)
+				.add(MalumItems.WEIGHT_OF_WORLDS.get())
+				.add(MalumItems.EDGE_OF_DELIVERANCE.get())
+				.add(MalumItems.SUNDERING_ANCHOR.get())
+				.add(MalumItems.UNWINDING_CHAOS.get());
 	}
 	
 	@Override

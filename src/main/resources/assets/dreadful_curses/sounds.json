@@ -192,5 +192,45 @@
             }
         ],
         "subtitle": "subtitles.dreadful_curses.lycanthropy.hunger"
+    },
+    "lycanthropy.claws": {
+        "sounds": [
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep1",
+                "volume": 1,
+                "pitch": 1.25
+            },
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep2",
+                "volume": 1,
+                "pitch": 1.25
+            },
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep3",
+                "volume": 1,
+                "pitch": 1.25
+            },
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep4",
+                "volume": 1,
+                "pitch": 1.25
+            },
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep5",
+                "volume": 1,
+                "pitch": 1.25
+            },
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep6",
+                "volume": 1,
+                "pitch": 1.25
+            },
+            {
+                "name": "malum:curiosities/weapons/scythe/sweep7",
+                "volume": 1,
+                "pitch": 1.25
+            }
+        ],
+        "subtitle": "subtitles.dreadful_curses.lycanthropy.claws"
     }
 }

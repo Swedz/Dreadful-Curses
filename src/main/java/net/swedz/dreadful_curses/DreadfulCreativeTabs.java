@@ -21,7 +21,7 @@ public final class DreadfulCreativeTabs
 			DreadfulCurses.ID,
 			() -> CreativeModeTab.builder()
 					.title(Component.translatable(DreadfulCurses.id(DreadfulCurses.ID).toLanguageKey("itemGroup")))
-					.icon(() -> DreadfulGeasa.SANGUINE_CURSE.get().getDummyCreativeStack())
+					.icon(() -> DreadfulGeasa.UMBRAL_CURSE.get().getDummyCreativeStack())
 					.displayItems((params, output) ->
 					{
 						Comparator<ItemHolder> compareBySortOrder = Comparator.comparing(ItemHolder::sortOrder);

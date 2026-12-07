@@ -194,5 +194,18 @@ public final class RecipesDatagenProvider extends RecipeProvider
 				.addExtraItem(new SizedIngredient(DataComponentIngredient.of(false, DreadfulComponents.BLOOD_TIER, innocentBlood, DreadfulItems.BLOOD_BOTTLE), 32))
 				.addExtraItem(new SizedIngredient(DataComponentIngredient.of(false, DreadfulComponents.BLOOD_TIER, legendaryBlood, DreadfulItems.BLOOD_BOTTLE), 16))
 				.save(output);
+		
+		new SoulBindingRecipeBuilder
+				(
+						MalumItems.GRIM_TALC.get(),
+						8,
+						DreadfulGeasa.LUNAR_CURSE
+				)
+				.addSpirit(MalumSpiritTypes.WICKED_SPIRIT, 32)
+				.addSpirit(MalumSpiritTypes.AERIAL_SPIRIT, 32)
+				.addExtraItem(MalumItems.ASTRAL_WEAVE.get(), 8)
+				.addExtraItem(MalumItems.CURSED_SAPBALL.get(), 8)
+				.addExtraItem(MalumItems.CONCENTRATED_GLUTTONY.get(), 16)
+				.save(output);
 	}
 }

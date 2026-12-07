@@ -4,6 +4,7 @@ import com.sammy.malum.core.systems.geas.GeasEffect;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Unit;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -108,6 +109,10 @@ public interface TransformationGeas
 	}
 	
 	EntityType<?> getTransformationEntityType();
+	
+	default void applyTransformationEntityProperties(Entity entity)
+	{
+	}
 	
 	long getTransformationCooldown();
 	

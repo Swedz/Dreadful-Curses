@@ -44,7 +44,7 @@ public final class CursedBookPages
 						0,
 						true
 				)
-				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_EVIL)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_VAMPIRIC)
 				.design(GRAND, WITHERED, DARK)
 				
 				.addPage()
@@ -196,7 +196,7 @@ public final class CursedBookPages
 						2,
 						false
 				)
-				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_EVIL)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_VAMPIRIC)
 				.design(SMALL, WITHERED, DARK)
 				
 				.addPage()
@@ -287,7 +287,7 @@ public final class CursedBookPages
 						2,
 						false
 				)
-				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_EVIL)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_VAMPIRIC)
 				.design(DEFAULT, WITHERED, DARK)
 				
 				.addPage()
@@ -321,7 +321,7 @@ public final class CursedBookPages
 						3,
 						false
 				)
-				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_EVIL)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_VAMPIRIC)
 				.design(GILDED, WITHERED, DARK)
 				
 				.addPage()
@@ -356,14 +356,49 @@ public final class CursedBookPages
 						0,
 						false
 				)
-				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_EVIL)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_LUNAR)
 				.design(DEFAULT, WITHERED, DARK)
 				
 				.addPage()
 				.geas(
 						DreadfulGeasa.LUNAR_CURSE,
 						"""
-						Positives\
+						Thrill of the hunt.
+						-Dark Vision
+						-Movement does not exhaust you
+						-Moonlight boosts vitality
+						-Nearby pack grants Bolstering Might\
+						""",
+						"""
+						The beast hungers.
+						-Addiction to slaughter
+						-Only raw meat satisfies your hunger\
+						"""
+				)
+				.end();
+	}
+	
+	public static final Supplier<CodexEntryBuilder> LYCAN_CURSE = include(CursedBookPages::lycanCurse);
+	
+	private static CodexEntryBuilder lycanCurse()
+	{
+		return new CodexEntryBuilder
+				(
+						DreadfulGeasa.LYCAN_CURSE,
+						"Lycan Curse",
+						"Unleash the beast within",
+						3,
+						0,
+						false
+				)
+				.withTitleStyle(DreadfulStyles.BOOK_ENTRY_TITLE_LUNAR)
+				.design(GILDED, WITHERED, DARK)
+				
+				.addPage()
+				.geas(
+						DreadfulGeasa.LYCAN_CURSE,
+						"""
+						Evolve your lycanthropy to its pinnacle.\
 						""",
 						"""
 						Negatives\

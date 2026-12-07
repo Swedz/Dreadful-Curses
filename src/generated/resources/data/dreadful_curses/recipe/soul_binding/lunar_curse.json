@@ -1,0 +1,32 @@
+{
+  "type": "malum:soul_binding",
+  "extraInputs": [
+    {
+      "count": 8,
+      "item": "malum:astral_weave"
+    },
+    {
+      "count": 8,
+      "item": "malum:cursed_sapball"
+    },
+    {
+      "count": 16,
+      "item": "malum:concentrated_gluttony"
+    }
+  ],
+  "input": {
+    "count": 8,
+    "item": "malum:grim_talc"
+  },
+  "result": "dreadful_curses:lunar_curse",
+  "spirits": [
+    {
+      "type": "malum:wicked",
+      "count": 32
+    },
+    {
+      "type": "malum:aerial",
+      "count": 32
+    }
+  ]
+}

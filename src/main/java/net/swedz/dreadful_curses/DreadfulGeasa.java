@@ -10,6 +10,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.swedz.dreadful_curses.datagen.client.provider.LanguageDatagenProvider;
 import net.swedz.dreadful_curses.geas.lycanthropy.LunarCurseGeas;
+import net.swedz.dreadful_curses.geas.lycanthropy.LycanCurseGeas;
 import net.swedz.dreadful_curses.geas.monsterhunter.MonsterHunterOathGeas;
 import net.swedz.dreadful_curses.geas.vampirism.SanguineCurseGeas;
 import net.swedz.dreadful_curses.geas.vampirism.UmbralCurseGeas;
@@ -53,6 +54,14 @@ public final class DreadfulGeasa
 			"Lunar Curse",
 			"Answer the call of the moon",
 			LunarCurseGeas::new,
+			List.of(UMBRAL_SPIRIT)
+	);
+	
+	public static final GeasHolder<GeasEffectType> LYCAN_CURSE = register(
+			"lycan_curse",
+			"Lycan Curse",
+			"Unleash the beast within",
+			LycanCurseGeas::new,
 			List.of(UMBRAL_SPIRIT)
 	);
 	

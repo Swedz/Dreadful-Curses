@@ -100,8 +100,13 @@ public final class EntityTransformationRenderer
 			livingEntity.yBodyRot = player.yHeadRot;
 			livingEntity.yHeadRotO = player.yHeadRotO;
 			livingEntity.yHeadRot = player.yHeadRot;
+			livingEntity.xRotO = player.xRotO;
+			livingEntity.setXRot(player.getXRot());
 			livingEntity.deathTime = player.deathTime;
 			livingEntity.hurtTime = player.hurtTime;
+			livingEntity.walkAnimation.speedOld = player.walkAnimation.speedOld;
+			livingEntity.walkAnimation.speed = player.walkAnimation.speed;
+			livingEntity.walkAnimation.position = player.walkAnimation.position;
 		}
 		if(entity instanceof Mob mob)
 		{
@@ -120,6 +125,8 @@ public final class EntityTransformationRenderer
 				bat.restAnimationState.stop();
 			}
 		}
+		
+		transformationGeas.applyTransformationEntityProperties(entity);
 		
 		var pose = event.getPoseStack();
 		pose.pushPose();

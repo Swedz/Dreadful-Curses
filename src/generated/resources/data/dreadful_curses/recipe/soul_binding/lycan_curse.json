@@ -2,20 +2,12 @@
   "type": "malum:soul_binding",
   "extraInputs": [
     {
+      "count": 32,
+      "item": "malum:grim_talc"
+    },
+    {
       "count": 16,
       "item": "malum:wind_nucleus"
-    },
-    {
-      "count": 32,
-      "item": "malum:cursed_sapball"
-    },
-    {
-      "count": 64,
-      "item": "malum:malignant_pewter_nugget"
-    },
-    {
-      "count": 64,
-      "item": "malum:void_salts"
     },
     {
       "count": 32,
@@ -27,8 +19,8 @@
     }
   ],
   "input": {
-    "count": 32,
-    "item": "malum:grim_talc"
+    "count": 1,
+    "item": "dreadful_curses:cursed_resonance"
   },
   "result": "dreadful_curses:lycan_curse",
   "spirits": [

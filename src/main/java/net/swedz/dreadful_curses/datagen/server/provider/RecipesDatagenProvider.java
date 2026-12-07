@@ -204,24 +204,22 @@ public final class RecipesDatagenProvider extends RecipeProvider
 				.addSpirit(MalumSpiritTypes.WICKED_SPIRIT, 32)
 				.addSpirit(MalumSpiritTypes.AERIAL_SPIRIT, 32)
 				.addExtraItem(MalumItems.ASTRAL_WEAVE.get(), 8)
-				.addExtraItem(MalumItems.CURSED_SAPBALL.get(), 8)
+				.addExtraItem(MalumItems.NULL_SLATE.get(), 8)
 				.addExtraItem(MalumItems.CONCENTRATED_GLUTTONY.get(), 16)
 				.addExtraItem(Items.GHAST_TEAR, 8)
 				.save(output);
 		
 		new SoulBindingRecipeBuilder
 				(
-						MalumItems.GRIM_TALC.get(),
-						32,
+						DreadfulItems.CURSED_RESONANCE.asItem(),
+						1,
 						DreadfulGeasa.LYCAN_CURSE
 				)
 				.addSpirit(MalumSpiritTypes.WICKED_SPIRIT, 64)
 				.addSpirit(MalumSpiritTypes.AERIAL_SPIRIT, 64)
 				.addSpirit(MalumSpiritTypes.ELDRITCH_SPIRIT, 64)
+				.addExtraItem(MalumItems.GRIM_TALC.get(), 32)
 				.addExtraItem(MalumItems.WIND_NUCLEUS.get(), 16)
-				.addExtraItem(MalumItems.CURSED_SAPBALL.get(), 32)
-				.addExtraItem(MalumItems.MALIGNANT_PEWTER_NUGGET.get(), 64)
-				.addExtraItem(MalumItems.VOID_SALTS.get(), 64)
 				.addExtraItem(MalumItems.CONCENTRATED_GLUTTONY.get(), 32)
 				.addExtraItem(Items.GHAST_TEAR, 16)
 				.save(output);

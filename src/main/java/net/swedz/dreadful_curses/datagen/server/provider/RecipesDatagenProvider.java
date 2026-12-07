@@ -48,6 +48,22 @@ public final class RecipesDatagenProvider extends RecipeProvider
 		
 		new SpiritInfusionRecipeBuilder
 				(
+						MalumItems.FUSED_CONSCIOUSNESS.get(),
+						1,
+						DreadfulItems.CURSED_RESONANCE.asItem(),
+						1
+				)
+				.addSpirit(MalumSpiritTypes.WICKED_SPIRIT, 32)
+				.addSpirit(MalumSpiritTypes.ELDRITCH_SPIRIT, 16)
+				.addExtraItem(Items.NETHER_STAR, 1)
+				.addExtraItem(MalumItems.MALIGNANT_PEWTER_INGOT.get(), 4)
+				.addExtraItem(MalumItems.CURSED_SAPBALL.get(), 32)
+				.addExtraItem(MalumItems.VOID_SALTS.get(), 64)
+				.addExtraItem(MalumItems.MNEMONIC_FRAGMENT.get(), 16)
+				.save(output);
+		
+		new SpiritInfusionRecipeBuilder
+				(
 						Items.IRON_SWORD,
 						1,
 						DreadfulItems.BLOODLUST.asItem(),
@@ -174,23 +190,21 @@ public final class RecipesDatagenProvider extends RecipeProvider
 				.addSpirit(MalumSpiritTypes.WICKED_SPIRIT, 32)
 				.addSpirit(MalumSpiritTypes.ARCANE_SPIRIT, 32)
 				.addExtraItem(MalumItems.IMITATION_HEART.get(), 8)
-				.addExtraItem(MalumItems.CURSED_SAPBALL.get(), 8)
+				.addExtraItem(MalumItems.NULL_SLATE.get(), 8)
 				.addExtraItem(new SizedIngredient(DataComponentIngredient.of(false, DreadfulComponents.BLOOD_TIER, mortalBlood, DreadfulItems.BLOOD_BOTTLE), 16))
 				.save(output);
 		
 		new SoulBindingRecipeBuilder
 				(
-						MalumItems.IMITATION_FLESH.get(),
-						64,
+						DreadfulItems.CURSED_RESONANCE.asItem(),
+						1,
 						DreadfulGeasa.UMBRAL_CURSE
 				)
 				.addSpirit(MalumSpiritTypes.WICKED_SPIRIT, 64)
 				.addSpirit(MalumSpiritTypes.ARCANE_SPIRIT, 64)
 				.addSpirit(MalumSpiritTypes.ELDRITCH_SPIRIT, 64)
+				.addExtraItem(MalumItems.IMITATION_FLESH.get(), 64)
 				.addExtraItem(MalumItems.IMITATION_HEART.get(), 32)
-				.addExtraItem(MalumItems.CURSED_SAPBALL.get(), 32)
-				.addExtraItem(MalumItems.MALIGNANT_PEWTER_NUGGET.get(), 64)
-				.addExtraItem(MalumItems.VOID_SALTS.get(), 64)
 				.addExtraItem(new SizedIngredient(DataComponentIngredient.of(false, DreadfulComponents.BLOOD_TIER, innocentBlood, DreadfulItems.BLOOD_BOTTLE), 32))
 				.addExtraItem(new SizedIngredient(DataComponentIngredient.of(false, DreadfulComponents.BLOOD_TIER, legendaryBlood, DreadfulItems.BLOOD_BOTTLE), 16))
 				.save(output);

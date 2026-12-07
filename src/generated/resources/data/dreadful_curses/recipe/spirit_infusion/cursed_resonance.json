@@ -1,0 +1,43 @@
+{
+  "type": "malum:spirit_infusion",
+  "extraInputs": [
+    {
+      "count": 1,
+      "item": "minecraft:nether_star"
+    },
+    {
+      "count": 4,
+      "item": "malum:malignant_pewter_ingot"
+    },
+    {
+      "count": 32,
+      "item": "malum:cursed_sapball"
+    },
+    {
+      "count": 64,
+      "item": "malum:void_salts"
+    },
+    {
+      "count": 16,
+      "item": "malum:mnemonic_fragment"
+    }
+  ],
+  "input": {
+    "count": 1,
+    "item": "malum:fused_consciousness"
+  },
+  "result": {
+    "count": 1,
+    "id": "dreadful_curses:cursed_resonance"
+  },
+  "spirits": [
+    {
+      "type": "malum:wicked",
+      "count": 32
+    },
+    {
+      "type": "malum:eldritch",
+      "count": 16
+    }
+  ]
+}

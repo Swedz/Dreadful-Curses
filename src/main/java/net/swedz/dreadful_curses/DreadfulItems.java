@@ -9,6 +9,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.swedz.dreadful_curses.datagen.client.provider.ItemModelsDatagenProvider;
 import net.swedz.dreadful_curses.item.BloodBottleItem;
 import net.swedz.dreadful_curses.item.BloodlustItem;
+import net.swedz.dreadful_curses.item.CursedResonanceItem;
 import net.swedz.dreadful_curses.item.EncyclopediaOfCursesItem;
 import net.swedz.dreadful_curses.item.huntsmanseye.MedallionOfTheHuntsmansThirdEyeItem;
 import net.swedz.dreadful_curses.item.shiftersbane.ShiftersBaneArrowItem;
@@ -30,6 +31,16 @@ public final class DreadfulItems
 					"Encyclopedia of Curses",
 					EncyclopediaOfCursesItem::new,
 					DreadfulSortOrder.BOOK
+			)
+			.withModelBuilder(CommonModelBuilders::generated)
+			.register();
+	
+	public static final ItemHolder<CursedResonanceItem> CURSED_RESONANCE = create
+			(
+					"cursed_resonance",
+					"Cursed Resonance",
+					CursedResonanceItem::new,
+					DreadfulSortOrder.RESOURCES
 			)
 			.withModelBuilder(CommonModelBuilders::generated)
 			.register();

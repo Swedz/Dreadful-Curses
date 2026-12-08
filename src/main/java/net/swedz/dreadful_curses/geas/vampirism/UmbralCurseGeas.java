@@ -66,7 +66,7 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 		lines.accept(Component.empty());
 		lines.accept(DreadfulCurses.text().effect().when().transformed());
 		lines.accept(DreadfulCurses.text().effect().positive().protectedFromSunlight());
-		for(var entry : this.createTransformationAttributeModifiers(entity, LinkedHashMultimap.create()).entries())
+		for(var entry : this.createTransformationAttributeModifiers(null, LinkedHashMultimap.create()).entries())
 		{
 			this.addTooltipComponent(entry, lines, flag);
 		}
@@ -91,18 +91,27 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 		GeasEffectHandler.removeGeasEffect(entity, DreadfulGeasa.SANGUINE_CURSE.get());
 	}
 	
-	private Multimap<Holder<Attribute>, AttributeModifier> createTransformationAttributeModifiers(LivingEntity entity, Multimap<Holder<Attribute>, AttributeModifier> modifiers)
+	private Multimap<Holder<Attribute>, AttributeModifier> createTransformationAttributeModifiers(
+			LivingEntity entity,
+			Multimap<Holder<Attribute>, AttributeModifier> modifiers
+	)
 	{
 		this.addAttributeModifier(modifiers, NeoForgeMod.CREATIVE_FLIGHT, 1, AttributeModifier.Operation.ADD_VALUE);
-		this.addAttributeModifier(modifiers, Attributes.SCALE, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		this.addAttributeModifier(modifiers, Attributes.MAX_HEALTH, -0.7, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		this.addAttributeModifier(modifiers, Attributes.ATTACK_DAMAGE, -0.7, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		this.addAttributeModifier(modifiers, LodestoneAttributes.MAGIC_DAMAGE, -0.7, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+		if(entity != null)
+		{
+			this.addAttributeModifier(modifiers, Attributes.SCALE, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+		}
 		return modifiers;
 	}
 	
 	@Override
-	public Multimap<Holder<Attribute>, AttributeModifier> createAttributeModifiers(LivingEntity entity, Multimap<Holder<Attribute>, AttributeModifier> modifiers)
+	public Multimap<Holder<Attribute>, AttributeModifier> createAttributeModifiers(
+			LivingEntity entity,
+			Multimap<Holder<Attribute>, AttributeModifier> modifiers
+	)
 	{
 		super.createAttributeModifiers(entity, modifiers);
 		if(entity != null && entity.hasData(DreadfulAttachments.TRANSFORMATION))
@@ -149,7 +158,10 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	}
 	
 	@Override
-	public void onTransform(LivingEntity entity, boolean state)
+	public void onTransform(
+			LivingEntity entity,
+			boolean state
+	)
 	{
 		if(state &&
 		   entity instanceof Player player &&
@@ -162,13 +174,19 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	}
 	
 	@Override
-	public boolean hasTransformationEffect(LivingEntity entity, boolean state)
+	public boolean hasTransformationEffect(
+			LivingEntity entity,
+			boolean state
+	)
 	{
 		return true;
 	}
 	
 	@Override
-	public void onTransformEffect(LivingEntity entity, boolean state)
+	public void onTransformEffect(
+			LivingEntity entity,
+			boolean state
+	)
 	{
 		GeasClientEffects.transformationBat(entity, state);
 	}
@@ -196,7 +214,10 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 		entity.setHealth(healthPercentage * entity.getMaxHealth());
 	}
 	
-	public static int accelerateHunger(LivingEntity entity, int foodLevel)
+	public static int accelerateHunger(
+			LivingEntity entity,
+			int foodLevel
+	)
 	{
 		if(GeasEffectHandler.hasGeasEffect(entity, DreadfulGeasa.UMBRAL_CURSE))
 		{

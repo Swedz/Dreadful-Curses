@@ -84,7 +84,7 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 		lines.accept(DreadfulCurses.text().effect().when().transformed());
 		lines.accept(DreadfulCurses.text().effect().positive().clawAttacks());
 		lines.accept(DreadfulCurses.text().effect().positive().lycanLunge());
-		for(var entry : this.createTransformationAttributeModifiers(entity, LinkedHashMultimap.create()).entries())
+		for(var entry : this.createTransformationAttributeModifiers(null, LinkedHashMultimap.create()).entries())
 		{
 			this.addTooltipComponent(entry, lines, flag);
 		}
@@ -99,7 +99,10 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 		this.addAttributeModifier(modifiers, MalumAttributes.SPIRIT_SPOILS, 1, AttributeModifier.Operation.ADD_VALUE);
 		this.addAttributeModifier(modifiers, Attributes.MOVEMENT_SPEED, 0.4, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		this.addAttributeModifier(modifiers, Attributes.SAFE_FALL_DISTANCE, 3, AttributeModifier.Operation.ADD_VALUE);
-		this.addAttributeModifier(modifiers, Attributes.SCALE, -0.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+		if(entity != null)
+		{
+			this.addAttributeModifier(modifiers, Attributes.SCALE, -0.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+		}
 		return modifiers;
 	}
 	

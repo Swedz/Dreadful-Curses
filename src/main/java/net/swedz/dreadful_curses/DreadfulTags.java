@@ -15,6 +15,7 @@ public final class DreadfulTags
 	public interface Items
 	{
 		TagKey<Item> VAMPIRE_FOODS    = create("vampire_foods");
+		TagKey<Item> WEREWOLF_FOODS   = create("werewolf_foods");
 		TagKey<Item> CURSED           = create("cursed");
 		TagKey<Item> MALIGNANT_WEAPON = create("malignant_weapon");
 		
@@ -45,6 +46,7 @@ public final class DreadfulTags
 	public interface MobEffects
 	{
 		TagKey<MobEffect> BYPASSES_NEGATIVE_EFFECT_DURATION_ATTRIBUTE = create("bypasses_negative_effect_duration_attribute");
+		TagKey<MobEffect> WEREWOLF_IMMUNE_FROM_EATING                 = create("werewolf_immune_from_eating");
 		
 		private static TagKey<MobEffect> create(String path)
 		{

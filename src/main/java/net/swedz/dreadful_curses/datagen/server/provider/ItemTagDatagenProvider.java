@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulItems;
@@ -32,6 +33,10 @@ public final class ItemTagDatagenProvider extends ItemTagsProvider
 				this.tag(tag).add(item.asItem());
 			}
 		}
+		
+		this.tag(DreadfulTags.Items.WEREWOLF_FOODS)
+				.addTag(Tags.Items.FOODS_RAW_MEAT)
+				.addTag(Tags.Items.FOODS_RAW_FISH);
 		
 		this.tag(DreadfulTags.Items.CURSED)
 				.addOptionalTag(MalumTags.ItemTags.SCYTHES_COMMON);

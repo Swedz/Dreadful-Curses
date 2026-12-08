@@ -15,6 +15,7 @@
         "malum.accessor.TotemicRuneCurioItemAccessor",
         "minecraft.AccelerateHungerMixin",
         "minecraft.LycanBitePlayerTouchMixin",
+        "minecraft.LycanPreventNegativeEffectsEatingMixin",
         "minecraft.OnlySomeFoodsHungeringDesireGeasFoodsMixin",
         "minecraft.ShiftersBaneThrownPotionLingeringMixin",
         "minecraft.VampiresSensitiveToSmiteMixin",

@@ -20,7 +20,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
@@ -231,7 +230,7 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 			ItemStack stack
 	)
 	{
-		return stack.is(Tags.Items.FOODS_RAW_MEAT);
+		return stack.is(DreadfulTags.Items.WEREWOLF_FOODS);
 	}
 	
 	@Override

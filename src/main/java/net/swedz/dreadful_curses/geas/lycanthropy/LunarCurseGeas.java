@@ -30,7 +30,6 @@ public final class LunarCurseGeas extends LycanthropyGeas
 		
 		lines.accept(DreadfulCurses.text().effect().positive().darkVision());
 		lines.accept(DreadfulCurses.text().effect().positive().noMovementExhaustion());
-		lines.accept(DreadfulCurses.text().effect().positive().moonlightVitality());
 		lines.accept(DreadfulCurses.text().effect().positive().packTactics());
 		this.addAttributeTooltipComponents(lines, flag, Attribute.Sentiment.POSITIVE);
 		
@@ -49,12 +48,6 @@ public final class LunarCurseGeas extends LycanthropyGeas
 	public boolean isDarkVisionColorless()
 	{
 		return true;
-	}
-	
-	@Override
-	protected float getMoonlightVitalityScale(LivingEntity entity)
-	{
-		return 1;
 	}
 	
 	@Override

@@ -3,7 +3,6 @@ package net.swedz.dreadful_curses.geas.lycanthropy;
 import com.google.common.collect.Multimap;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
-import com.sammy.malum.registry.common.MalumAttributes;
 import com.sammy.malum.registry.common.MalumParticleEffectTypes;
 import com.sammy.malum.visual_effects.networked.wind_gust.WindTrailParticleEffect;
 import net.minecraft.core.Holder;
@@ -64,30 +63,9 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 		if(entity != null)
 		{
 			this.addAttributeModifier(modifiers, DreadfulAttributes.MOVEMENT_EXHAUSTION, -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-			
-			float moonlight = this.getMoonlightLevel(entity);
-			if(moonlight > 0)
-			{
-				this.addAttributeModifier(modifiers, MalumAttributes.HEALING_MULTIPLIER, moonlight * this.getMoonlightVitalityScale(entity), AttributeModifier.Operation.ADD_VALUE);
-			}
 		}
 		return modifiers;
 	}
-	
-	@SuppressWarnings("deprecation")
-	private float getMoonlightLevel(LivingEntity entity)
-	{
-		var level = entity.level();
-		if(level.isDay())
-		{
-			return 0;
-		}
-		var pos = entity.blockPosition();
-		float lightLevel = entity.getLightLevelDependentMagicValue();
-		return level.canSeeSky(pos) ? entity.level().getMoonBrightness() : 0;
-	}
-	
-	private Float lastMoonlight = null;
 	
 	@Override
 	public void update(
@@ -96,21 +74,6 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 	)
 	{
 		var level = entity.level();
-		
-		if(level.getGameTime() % 20 == 0)
-		{
-			float moonlight = this.getMoonlightLevel(entity);
-			if(moonlight > 0)
-			{
-				entity.heal(moonlight * this.getMoonlightVitalityScale(entity));
-			}
-			
-			if(lastMoonlight == null || lastMoonlight != moonlight)
-			{
-				lastMoonlight = moonlight;
-				this.setDirty();
-			}
-		}
 		
 		if(entity instanceof Player player &&
 		   !player.hasInfiniteMaterials())
@@ -238,6 +201,4 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 	{
 		entity.removeData(DreadfulAttachments.EYES_OF_THE_NIGHT);
 	}
-	
-	protected abstract float getMoonlightVitalityScale(LivingEntity entity);
 }

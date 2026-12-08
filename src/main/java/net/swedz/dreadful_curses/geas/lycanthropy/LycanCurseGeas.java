@@ -29,6 +29,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulCurses;
 import net.swedz.dreadful_curses.DreadfulDamageTypes;
@@ -108,9 +109,18 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 	)
 	{
 		super.createAttributeModifiers(entity, modifiers);
-		if(entity != null && entity.hasData(DreadfulAttachments.TRANSFORMATION))
+		if(entity != null)
 		{
-			this.createTransformationAttributeModifiers(entity, modifiers);
+			float moonlight = this.getMoonlightLevel(entity);
+			if(moonlight > 0)
+			{
+				this.addAttributeModifier(modifiers, MalumAttributes.HEALING_MULTIPLIER, moonlight * 0.5f, AttributeModifier.Operation.ADD_VALUE);
+			}
+			
+			if(entity.hasData(DreadfulAttachments.TRANSFORMATION))
+			{
+				this.createTransformationAttributeModifiers(entity, modifiers);
+			}
 		}
 		return modifiers;
 	}
@@ -134,16 +144,49 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 		GeasEffectHandler.removeGeasEffect(entity, DreadfulGeasa.LUNAR_CURSE.get());
 	}
 	
+	private float getMoonlightLevel(LivingEntity entity)
+	{
+		var level = entity.level();
+		if(level.isDay())
+		{
+			return 0;
+		}
+		var pos = entity.blockPosition();
+		return level.canSeeSky(pos) ? entity.level().getMoonBrightness() : 0;
+	}
+	
+	private Float lastMoonlight = null;
+	
+	@Override
+	public void update(
+			EntityTickEvent.Pre event,
+			LivingEntity entity
+	)
+	{
+		super.update(event, entity);
+		
+		var level = entity.level();
+		
+		if(level.getGameTime() % (2 * 20) == 0)
+		{
+			float moonlight = this.getMoonlightLevel(entity);
+			if(moonlight > 0)
+			{
+				entity.heal(moonlight);
+			}
+			
+			if(lastMoonlight == null || lastMoonlight != moonlight)
+			{
+				lastMoonlight = moonlight;
+				this.setDirty();
+			}
+		}
+	}
+	
 	@Override
 	public boolean isDarkVisionColorless()
 	{
 		return true;
-	}
-	
-	@Override
-	protected float getMoonlightVitalityScale(LivingEntity entity)
-	{
-		return 1.5f;
 	}
 	
 	@Override

@@ -366,7 +366,6 @@ public final class CursedBookPages
 						Thrill of the hunt.
 						-Dark Vision
 						-Movement does not exhaust you
-						-Moonlight boosts vitality
 						-Nearby pack grants Bolstering Might\
 						""",
 						"""
@@ -399,7 +398,7 @@ public final class CursedBookPages
 						DreadfulGeasa.LYCAN_CURSE,
 						"""
 						Evolve your lycanthropy to its pinnacle.
-						-Improved moonlight vitality
+						-Moonlight boosts vitality
 						-Transform into a large wolf, granting powerful claw attacks with spirit collection\
 						""",
 						"""

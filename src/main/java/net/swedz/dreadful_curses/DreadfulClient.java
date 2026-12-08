@@ -1,6 +1,7 @@
 package net.swedz.dreadful_curses;
 
 import net.minecraft.client.renderer.entity.BatRenderer;
+import net.minecraft.client.renderer.entity.WolfRenderer;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -16,6 +17,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import net.swedz.dreadful_curses.client.item.CustomRendererClientItemExtension;
 import net.swedz.dreadful_curses.client.item.HuntsmansEyeClientItemExtension;
 import net.swedz.dreadful_curses.client.model.entity.BatItemInHandLayer;
+import net.swedz.dreadful_curses.client.model.entity.WolfItemInHandLayer;
 import net.swedz.dreadful_curses.client.model.item.BloodTieredItemUnbakedModel;
 import net.swedz.dreadful_curses.client.renderer.BloodTieredItemRenderer;
 import net.swedz.dreadful_curses.client.tooltip.BloodContainerTooltipComponent;
@@ -76,6 +78,10 @@ public final class DreadfulClient
 		if(event.getRenderer(EntityType.BAT) instanceof BatRenderer renderer)
 		{
 			renderer.addLayer(new BatItemInHandLayer<>(renderer, event.getContext().getItemInHandRenderer()));
+		}
+		if(event.getRenderer(EntityType.WOLF) instanceof WolfRenderer renderer)
+		{
+			renderer.addLayer(new WolfItemInHandLayer<>(renderer, event.getContext().getItemInHandRenderer()));
 		}
 	}
 }

@@ -99,6 +99,7 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 		this.addAttributeModifier(modifiers, MalumAttributes.SPIRIT_SPOILS, 1, AttributeModifier.Operation.ADD_VALUE);
 		this.addAttributeModifier(modifiers, Attributes.MOVEMENT_SPEED, 0.4, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		this.addAttributeModifier(modifiers, Attributes.SAFE_FALL_DISTANCE, 3, AttributeModifier.Operation.ADD_VALUE);
+		this.addAttributeModifier(modifiers, Attributes.SCALE, -0.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		return modifiers;
 	}
 	

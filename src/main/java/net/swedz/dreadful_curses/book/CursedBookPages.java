@@ -404,7 +404,8 @@ public final class CursedBookPages
 						""",
 						"""
 						Impaled by malice.
-						-Malignant weapons always critically hit you\
+						-Malignant weapons always critically hit you
+						-While transformed, weapons are significantly less effective\
 						"""
 				)
 				.end();

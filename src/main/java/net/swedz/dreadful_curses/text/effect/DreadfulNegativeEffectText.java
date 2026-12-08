@@ -47,6 +47,9 @@ public interface DreadfulNegativeEffectText
 		@LangKey(text = "Malignant weapons always critically hit you")
 		MutableComponent malignantWeaponsCritYou();
 		
+		@LangKey(text = "Weapons are significantly less effective")
+		MutableComponent weaponsLessEffective();
+		
 		@LangKey(text = "Lingers on your soul")
 		MutableComponent lingersOnYourSoul();
 	}
@@ -94,6 +97,11 @@ public interface DreadfulNegativeEffectText
 	default MutableComponent malignantWeaponsCritYou()
 	{
 		return this.line(this.inner().malignantWeaponsCritYou());
+	}
+	
+	default MutableComponent weaponsLessEffective()
+	{
+		return this.line(this.inner().weaponsLessEffective());
 	}
 	
 	default MutableComponent lingersOnYourSoul()

@@ -106,6 +106,7 @@
   "text.dreadful_curses.effect.negative.only_blood_food": "Only blood satiates your hunger",
   "text.dreadful_curses.effect.negative.only_raw_meat_food": "Only raw meat satiates your hunger",
   "text.dreadful_curses.effect.negative.undead": "You are undead",
+  "text.dreadful_curses.effect.negative.weapons_less_effective": "Weapons are significantly less effective",
   "text.dreadful_curses.effect.positive.air_lunge": "You can lunge forward while mid-air %s",
   "text.dreadful_curses.effect.positive.can_transform": "You can transform into a %s %s",
   "text.dreadful_curses.effect.positive.claw_attacks": "Your claws deal extra damage and yield spirit collection",

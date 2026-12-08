@@ -79,6 +79,7 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 		{
 			this.addTooltipComponent(entry, lines, flag);
 		}
+		lines.accept(DreadfulCurses.text().effect().negative().weaponsLessEffective());
 	}
 	
 	private Multimap<Holder<Attribute>, AttributeModifier> createTransformationAttributeModifiers(
@@ -138,7 +139,6 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 	@Override
 	public EntityType<?> getTransformationEntityType()
 	{
-		// TODO wolf overlay for held items
 		return EntityType.WOLF;
 	}
 	
@@ -187,14 +187,20 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 	)
 	{
 		var level = attacker.level();
-		if(!(level instanceof ServerLevel serverLevel))
+		
+		if(!(level instanceof ServerLevel serverLevel) ||
+		   !attacker.hasData(DreadfulAttachments.TRANSFORMATION))
 		{
 			return;
 		}
-		if(attacker.getMainHandItem().isEmpty() &&
-		   event.getSource().is(DamageTypeTags.IS_PLAYER_ATTACK) &&
-		   attacker.hasData(DreadfulAttachments.TRANSFORMATION))
+		
+		if(attacker.getMainHandItem().isEmpty())
 		{
+			if(!event.getSource().is(DamageTypeTags.IS_PLAYER_ATTACK))
+			{
+				return;
+			}
+			
 			target.hurt(
 					DreadfulDamageTypes.lycanClaws(attacker),
 					7
@@ -220,6 +226,10 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 			{
 				event.setCanceled(true);
 			}
+		}
+		else
+		{
+			event.setAmount(event.getAmount() * 0.3f);
 		}
 	}
 	

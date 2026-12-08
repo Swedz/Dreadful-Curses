@@ -4,7 +4,10 @@ import com.google.common.collect.Multimap;
 import com.sammy.malum.core.handlers.GeasEffectHandler;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
 import com.sammy.malum.registry.common.MalumAttributes;
+import com.sammy.malum.registry.common.MalumParticleEffectTypes;
+import com.sammy.malum.visual_effects.networked.wind_gust.WindTrailParticleEffect;
 import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -21,6 +24,7 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulAttributes;
 import net.swedz.dreadful_curses.DreadfulCurses;
@@ -34,6 +38,8 @@ import net.swedz.dreadful_curses.geas.ExtendedGeasEffect;
 import net.swedz.dreadful_curses.geas.HungeringDesireGeas;
 import net.swedz.dreadful_curses.proxy.DreadfulProxy;
 import net.swedz.tesseract.neoforge.proxy.Proxies;
+
+import java.awt.Color;
 
 @EventBusSubscriber(modid = DreadfulCurses.ID)
 public abstract class LycanthropyGeas extends ExtendedGeasEffect implements DarkVisionGeas, HungeringDesireGeas, CustomColoredGeas
@@ -200,6 +206,22 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 		   GeasEffectHandler.hasGeasEffect(target, DreadfulGeasa.LYCAN_CURSE))
 		{
 			event.setCriticalHit(true);
+		}
+	}
+	
+	@SubscribeEvent
+	private static void onPlayerTick(PlayerTickEvent.Pre event)
+	{
+		var player = event.getEntity();
+		if(player.level() instanceof ServerLevel level &&
+		   player.tickCount % 4 == 0 &&
+		   player.hasData(DreadfulAttachments.LYCAN_LUNGE))
+		{
+			MalumParticleEffectTypes.WIND_TRAIL
+					.createEffect(player)
+					.customData(new WindTrailParticleEffect.WindTrailParticleEffectData(player.getId(), 2, 4))
+					.color(new Color(224, 230, 255))
+					.spawn(level);
 		}
 	}
 	

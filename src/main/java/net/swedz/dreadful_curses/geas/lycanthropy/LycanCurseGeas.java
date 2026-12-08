@@ -228,9 +228,9 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 					1
 			);
 			
-			playSlashParticle(serverLevel, attacker, target, 0.1f);
-			playSlashParticle(serverLevel, attacker, target, 0.3f);
-			playSlashParticle(serverLevel, attacker, target, 0.5f);
+			playSlashParticle(serverLevel, attacker, target, 0.2f);
+			playSlashParticle(serverLevel, attacker, target, 0.4f);
+			playSlashParticle(serverLevel, attacker, target, 0.6f);
 			
 			if(target.isDeadOrDying())
 			{
@@ -361,6 +361,12 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 				1,
 				1
 		);
+		
+		if(player.level() instanceof ServerLevel serverLevel)
+		{
+			playSlashParticle(serverLevel, player, target, -0.3f);
+			playSlashParticle(serverLevel, player, target, 0.3f);
+		}
 		
 		player.setDeltaMovement(Vec3.ZERO);
 		push(player, player.getYRot(), 50, -0.5f);

@@ -12,6 +12,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
@@ -197,6 +199,12 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 	public EntityType<?> getTransformationEntityType()
 	{
 		return EntityType.WOLF;
+	}
+	
+	@Override
+	public SoundEvent getTransformationHurtSound()
+	{
+		return SoundEvents.WOLF_HURT;
 	}
 	
 	@Override

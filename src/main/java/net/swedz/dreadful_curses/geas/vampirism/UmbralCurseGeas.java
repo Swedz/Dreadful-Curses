@@ -6,6 +6,8 @@ import com.sammy.malum.core.handlers.GeasEffectHandler;
 import com.sammy.malum.core.systems.geas.GeasEffectType;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -149,6 +151,12 @@ public final class UmbralCurseGeas extends VampirismGeas implements Transformati
 	public EntityType<?> getTransformationEntityType()
 	{
 		return EntityType.BAT;
+	}
+	
+	@Override
+	public SoundEvent getTransformationHurtSound()
+	{
+		return SoundEvents.BAT_HURT;
 	}
 	
 	@Override

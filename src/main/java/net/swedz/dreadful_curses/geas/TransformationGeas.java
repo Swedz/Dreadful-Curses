@@ -3,6 +3,7 @@ package net.swedz.dreadful_curses.geas;
 import com.sammy.malum.core.systems.geas.GeasEffect;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -109,6 +110,8 @@ public interface TransformationGeas
 	}
 	
 	EntityType<?> getTransformationEntityType();
+	
+	SoundEvent getTransformationHurtSound();
 	
 	default void applyTransformationEntityProperties(
 			Player player,

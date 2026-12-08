@@ -126,7 +126,7 @@ public final class EntityTransformationRenderer
 			}
 		}
 		
-		transformationGeas.applyTransformationEntityProperties(entity);
+		transformationGeas.applyTransformationEntityProperties(player, entity);
 		
 		var pose = event.getPoseStack();
 		pose.pushPose();

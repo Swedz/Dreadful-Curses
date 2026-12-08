@@ -153,7 +153,10 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 	}
 	
 	@Override
-	public void applyTransformationEntityProperties(Entity entity)
+	public void applyTransformationEntityProperties(
+			Player player,
+			Entity entity
+	)
 	{
 		if(entity instanceof Wolf wolf)
 		{

@@ -110,7 +110,10 @@ public interface TransformationGeas
 	
 	EntityType<?> getTransformationEntityType();
 	
-	default void applyTransformationEntityProperties(Entity entity)
+	default void applyTransformationEntityProperties(
+			Player player,
+			Entity entity
+	)
 	{
 	}
 	

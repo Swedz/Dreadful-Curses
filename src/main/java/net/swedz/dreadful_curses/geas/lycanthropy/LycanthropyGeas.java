@@ -200,5 +200,6 @@ public abstract class LycanthropyGeas extends ExtendedGeasEffect implements Dark
 	public void afterRemove(LivingEntity entity)
 	{
 		entity.removeData(DreadfulAttachments.EYES_OF_THE_NIGHT);
+		entity.removeData(DreadfulAttachments.LYCAN_LUNGE);
 	}
 }

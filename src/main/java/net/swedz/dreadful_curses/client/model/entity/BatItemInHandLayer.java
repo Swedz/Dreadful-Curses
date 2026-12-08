@@ -90,7 +90,7 @@ public final class BatItemInHandLayer<T extends Bat, M extends HierarchicalModel
 		pose.scale(0.5f, 0.5f, 0.5f);
 		pose.mulPose(Axis.XP.rotationDegrees(90));
 		pose.mulPose(Axis.ZP.rotationDegrees(180));
-		itemInHandRenderer.renderItem(entity, stack, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, leftHand, pose, buffer, packedLight);
+		itemInHandRenderer.renderItem(entity, stack, context, leftHand, pose, buffer, packedLight);
 		pose.popPose();
 	}
 }

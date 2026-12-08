@@ -10,9 +10,12 @@ import com.sammy.malum.registry.common.magic.MalumSpiritTypes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.Unit;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,8 +24,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.animal.WolfVariants;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.swedz.dreadful_curses.DreadfulAttachments;
 import net.swedz.dreadful_curses.DreadfulCurses;
@@ -32,6 +37,9 @@ import net.swedz.dreadful_curses.DreadfulSounds;
 import net.swedz.dreadful_curses.DreadfulTags;
 import net.swedz.dreadful_curses.client.GeasClientEffects;
 import net.swedz.dreadful_curses.geas.TransformationGeas;
+import net.swedz.dreadful_curses.network.packet.LycanLungeHitPacket;
+import net.swedz.dreadful_curses.network.packet.LycanLungePacket;
+import net.swedz.tesseract.neoforge.cooldown.PlayerCooldowns;
 
 import java.awt.Color;
 import java.util.function.Consumer;
@@ -74,8 +82,7 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 		lines.accept(Component.empty());
 		lines.accept(DreadfulCurses.text().effect().when().transformed());
 		lines.accept(DreadfulCurses.text().effect().positive().clawAttacks());
-		// TODO implement air lunge
-		lines.accept(DreadfulCurses.text().effect().positive().airLunge());
+		lines.accept(DreadfulCurses.text().effect().positive().lycanLunge());
 		for(var entry : this.createTransformationAttributeModifiers(entity, LinkedHashMultimap.create()).entries())
 		{
 			this.addTooltipComponent(entry, lines, flag);
@@ -90,6 +97,7 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 	{
 		this.addAttributeModifier(modifiers, MalumAttributes.SPIRIT_SPOILS, 1, AttributeModifier.Operation.ADD_VALUE);
 		this.addAttributeModifier(modifiers, Attributes.MOVEMENT_SPEED, 0.4, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+		this.addAttributeModifier(modifiers, Attributes.SAFE_FALL_DISTANCE, 3, AttributeModifier.Operation.ADD_VALUE);
 		return modifiers;
 	}
 	
@@ -229,7 +237,7 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 				event.setCanceled(true);
 			}
 		}
-		else
+		else if(!event.getSource().is(DreadfulDamageTypes.LYCAN_CLAWS))
 		{
 			event.setAmount(event.getAmount() * 0.3f);
 		}
@@ -251,6 +259,111 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 				.verticalSlashRotation()
 				.horizontalOffset(offset)
 				.spawn(level);
+	}
+	
+	private static final ResourceLocation LUNGE_COOLDOWN_KEY = DreadfulCurses.id("lycan_lunge");
+	
+	public static boolean canLunge(Player player)
+	{
+		return !PlayerCooldowns.isOnCooldown(player, LUNGE_COOLDOWN_KEY);
+	}
+	
+	private static void push(
+			Player player,
+			float yRot,
+			float xRot,
+			float power
+	)
+	{
+		float x = -Mth.sin(yRot * Mth.DEG_TO_RAD) * Mth.cos(xRot * Mth.DEG_TO_RAD);
+		float y = -Mth.sin(xRot * Mth.DEG_TO_RAD);
+		float z = Mth.cos(yRot * Mth.DEG_TO_RAD) * Mth.cos(xRot * Mth.DEG_TO_RAD);
+		float distance = Mth.sqrt(x * x + y * y + z * z);
+		x *= power / distance;
+		y *= power / distance;
+		z *= power / distance;
+		player.push(x, y, z);
+	}
+	
+	public static void lunge(Player player)
+	{
+		player.setData(DreadfulAttachments.LYCAN_LUNGE, Unit.INSTANCE);
+		
+		if(player.level().isClientSide())
+		{
+			new LycanLungePacket(true).sendToServer();
+		}
+		
+		player.level().playSound(
+				player,
+				player.getX(),
+				player.getY(),
+				player.getZ(),
+				DreadfulSounds.LYCANTHROPY_LUNGE.get(),
+				SoundSource.PLAYERS,
+				1,
+				1
+		);
+		
+		push(player, player.getYRot(), player.getXRot(), 1);
+	}
+	
+	public static void lungeLand(Player player)
+	{
+		PlayerCooldowns.add(player, LUNGE_COOLDOWN_KEY, 10);
+		
+		player.removeData(DreadfulAttachments.LYCAN_LUNGE);
+		
+		if(player.level().isClientSide())
+		{
+			new LycanLungePacket(false).sendToServer();
+		}
+	}
+	
+	public static void lungeHit(
+			Player player,
+			LivingEntity target
+	)
+	{
+		PlayerCooldowns.add(player, LUNGE_COOLDOWN_KEY, 10);
+		
+		player.removeData(DreadfulAttachments.LYCAN_LUNGE);
+		
+		if(player.level().isClientSide())
+		{
+			new LycanLungeHitPacket(target.getId()).sendToServer();
+		}
+		else
+		{
+			if(!target.isInvulnerable() &&
+			   target.getHealth() < target.getMaxHealth() * 0.1f)
+			{
+				target.setHealth(0);
+				target.die(DreadfulDamageTypes.lycanClaws(player));
+			}
+			else
+			{
+				target.hurt(DreadfulDamageTypes.lycanClaws(player), 10);
+			}
+			if(target.isDeadOrDying())
+			{
+				player.getFoodData().eat(10, 10);
+			}
+		}
+		
+		player.level().playSound(
+				player,
+				player.getX(),
+				player.getY(),
+				player.getZ(),
+				DreadfulSounds.LYCANTHROPY_BITE.get(),
+				SoundSource.PLAYERS,
+				1,
+				1
+		);
+		
+		player.setDeltaMovement(Vec3.ZERO);
+		push(player, player.getYRot(), 50, -0.5f);
 	}
 	
 	@Override

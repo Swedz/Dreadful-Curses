@@ -68,13 +68,14 @@ public interface DreadfulPositiveEffectText
 		@LangKey(text = "Your claws deal extra damage and yield spirit collection")
 		MutableComponent clawAttacks();
 		
-		@LangKey(text = "You can lunge forward while mid-air <air_lunge_keybind>")
-		MutableComponent airLunge();
+		@LangKey(text = "You can lunge forward executing low health creatures <lycan_lunge_keybind>")
+		MutableComponent lycanLunge();
 		
-		@PlaceholderKey("air_lunge_keybind")
-		default MutableComponent airLungeKeybind()
+		@PlaceholderKey("lycan_lunge_keybind")
+		default MutableComponent lycanLungeKeybind()
 		{
-			return DreadfulCurses.text().boxedKeybind("jump");
+			var id = DreadfulKeybinds.LYCAN_LUNGE.id();
+			return DreadfulCurses.text().boxedKeybind(id.toLanguageKey());
 		}
 	}
 	
@@ -128,8 +129,8 @@ public interface DreadfulPositiveEffectText
 		return this.line(this.inner().clawAttacks());
 	}
 	
-	default MutableComponent airLunge()
+	default MutableComponent lycanLunge()
 	{
-		return this.line(this.inner().airLunge());
+		return this.line(this.inner().lycanLunge());
 	}
 }

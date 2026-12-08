@@ -6,6 +6,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.swedz.dreadful_curses.DreadfulCurses;
+import net.swedz.dreadful_curses.network.packet.LycanLungeHitPacket;
+import net.swedz.dreadful_curses.network.packet.LycanLungePacket;
 import net.swedz.dreadful_curses.network.packet.SetEyesOfTheNightPacket;
 import net.swedz.dreadful_curses.network.packet.SetTransformationStatePacket;
 import net.swedz.dreadful_curses.network.packet.TransformationEffectPacket;
@@ -25,6 +27,8 @@ public final class DreadfulPackets
 		create("transformation_effect", TransformationEffectPacket.class, TransformationEffectPacket.STREAM_CODEC);
 		create("set_eyes_of_the_night", SetEyesOfTheNightPacket.class, SetEyesOfTheNightPacket.STREAM_CODEC);
 		create("set_transformation", SetTransformationStatePacket.class, SetTransformationStatePacket.STREAM_CODEC);
+		create("lycan_lunge", LycanLungePacket.class, LycanLungePacket.STREAM_CODEC);
+		create("lycan_lunge_hit", LycanLungeHitPacket.class, LycanLungeHitPacket.STREAM_CODEC);
 	}
 	
 	private static <P extends DreadfulCustomPacket> void create(String id, Class<P> packetClass, StreamCodec<? super RegistryFriendlyByteBuf, P> packetCodec)

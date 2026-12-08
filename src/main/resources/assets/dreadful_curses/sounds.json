@@ -233,6 +233,41 @@
         ],
         "subtitle": "subtitles.dreadful_curses.lycanthropy.claws"
     },
+    "lycanthropy.lunge": {
+        "sounds": [
+            {
+                "name": "minecraft:entity/player/attack/knockback1",
+                "volume": 0.7,
+                "pitch": 0.01
+            },
+            {
+                "name": "minecraft:entity/player/attack/knockback2",
+                "volume": 0.7,
+                "pitch": 0.01
+            },
+            {
+                "name": "minecraft:entity/player/attack/knockback3",
+                "volume": 0.7,
+                "pitch": 0.01
+            },
+            {
+                "name": "minecraft:entity/player/attack/knockback4",
+                "volume": 0.7,
+                "pitch": 0.01
+            }
+        ],
+        "subtitle": "subtitles.dreadful_curses.lycanthropy.lunge"
+    },
+    "lycanthropy.bite": {
+        "sounds": [
+            {
+                "name": "minecraft:mob/zombie/woodbreak",
+                "volume": 0.5,
+                "pitch": 1.5
+            }
+        ],
+        "subtitle": "subtitles.dreadful_curses.lycanthropy.bite"
+    },
     "cursed.transformation": {
         "sounds": [
             "malum:curiosities/geas/berserker_impact1",

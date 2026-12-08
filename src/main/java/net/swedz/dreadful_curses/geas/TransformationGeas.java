@@ -16,7 +16,7 @@ import net.swedz.tesseract.neoforge.cooldown.PlayerCooldowns;
 
 public interface TransformationGeas
 {
-	ResourceLocation COOLDOWN_KEY = DreadfulCurses.id("transformation_cooldown");
+	ResourceLocation TRANSFORMATION_COOLDOWN_KEY = DreadfulCurses.id("transformation_cooldown");
 	
 	private static boolean canTransform(LivingEntity entity)
 	{
@@ -52,14 +52,14 @@ public interface TransformationGeas
 	)
 	{
 		if(entity instanceof Player player &&
-		   PlayerCooldowns.isOnCooldown(player, TransformationGeas.COOLDOWN_KEY))
+		   PlayerCooldowns.isOnCooldown(player, TransformationGeas.TRANSFORMATION_COOLDOWN_KEY))
 		{
 			return false;
 		}
 		
 		if(entity instanceof Player player)
 		{
-			PlayerCooldowns.add(player, TransformationGeas.COOLDOWN_KEY, geas.getTransformationCooldown());
+			PlayerCooldowns.add(player, TransformationGeas.TRANSFORMATION_COOLDOWN_KEY, geas.getTransformationCooldown());
 		}
 		
 		if(!canTransform(entity))

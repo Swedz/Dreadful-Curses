@@ -90,6 +90,8 @@ public final class DreadfulAttachments
 					.build()
 	);
 	
+	public static final Supplier<AttachmentType<Unit>> LYCAN_LUNGE = createTransientState("lycan_lunge");
+	
 	private static <T> Supplier<AttachmentType<T>> create(
 			String name,
 			Supplier<AttachmentType<T>> supplier

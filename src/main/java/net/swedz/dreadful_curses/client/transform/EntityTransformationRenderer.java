@@ -57,7 +57,7 @@ public final class EntityTransformationRenderer
 	private static void onPrePlayerRender(RenderPlayerEvent.Pre event)
 	{
 		var minecraft = Minecraft.getInstance();
-		var player = minecraft.player;
+		var player = event.getEntity();
 		
 		if(!player.hasData(DreadfulAttachments.TRANSFORMATION))
 		{
@@ -77,7 +77,7 @@ public final class EntityTransformationRenderer
 		var entity = FAKE_ENTITIES.get(player);
 		if(entity == null || entity.getType() != transformationEntityType)
 		{
-			entity = transformationEntityType.create(minecraft.level);
+			entity = transformationEntityType.create(player.level());
 			FAKE_ENTITIES.put(player, entity);
 		}
 		

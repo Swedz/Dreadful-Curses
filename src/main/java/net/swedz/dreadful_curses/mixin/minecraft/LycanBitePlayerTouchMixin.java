@@ -25,6 +25,7 @@ public class LycanBitePlayerTouchMixin
 		var player = (Player) (Object) this;
 		if(player.level().isClientSide() &&
 		   entity instanceof LivingEntity target &&
+		   !target.isAlliedTo(player) &&
 		   player.hasData(DreadfulAttachments.LYCAN_LUNGE))
 		{
 			LycanCurseGeas.lungeHit(player, target);

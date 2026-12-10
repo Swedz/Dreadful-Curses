@@ -341,6 +341,8 @@ public final class LycanCurseGeas extends LycanthropyGeas implements Transformat
 		y *= power / distance;
 		z *= power / distance;
 		player.push(x, y, z);
+		player.currentImpulseImpactPos = player.position();
+		player.setIgnoreFallDamageFromCurrentImpulse(true);
 	}
 	
 	public static void lunge(Player player)

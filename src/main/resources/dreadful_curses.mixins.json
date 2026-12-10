@@ -19,6 +19,7 @@
         "minecraft.LycanPreventNegativeEffectsEatingMixin",
         "minecraft.OnlySomeFoodsHungeringDesireGeasFoodsMixin",
         "minecraft.ShiftersBaneThrownPotionLingeringMixin",
+        "minecraft.SkeletonsFearWerewolvesMixin",
         "minecraft.TransformationHurtSoundMixin",
         "minecraft.VampiresSensitiveToSmiteMixin",
         "minecraft.movementexhaustion.MovementExhaustionPlayerMixin",
